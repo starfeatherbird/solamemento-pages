@@ -3,15 +3,15 @@
    - 설치 때 앱 전체를 미리 저장 → 처음 한 번 열면 그다음부턴 인터넷 없이도 열린다.
    - 이름에 해시가 붙은 assets/* 는 내용이 바뀌면 이름도 바뀌므로 저장본 우선.
    - 그 밖(index.html·manifest·아이콘)은 네트워크 우선 — 새 배포가 다음 실행에 바로 반영되게. */
-const CACHE = 'chaebi-0.6.0-1bpgt46';
+const CACHE = 'chaebi-0.6.0-18y5ra4';
 const PRECACHE = [
   "./",
-  "./assets/index-DSW7xA0L.js",
-  "./assets/index-Ky-iK7kl.css",
-  "./assets/web-BvnXgMW3.js",
-  "./assets/web-Cb5VGWrm.js",
-  "./assets/web-CbrOIYQH.js",
-  "./assets/web-uxTCpFUr.js",
+  "./assets/index-DNZJ7ey8.css",
+  "./assets/index-aQbOu_fH.js",
+  "./assets/web-BH0BVg38.js",
+  "./assets/web-DY_oFfCb.js",
+  "./assets/web-DmXfbOMO.js",
+  "./assets/web-IYJrNpqM.js",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-64.png",
   "./icons/icon-192.png",
