@@ -3,14 +3,14 @@
    - 설치 때 앱 전체(약 300KB)를 미리 저장 → 처음 한 번 열면 그다음부턴 인터넷 없이도 열린다.
    - 이름에 해시가 붙은 assets/* 는 내용이 바뀌면 이름도 바뀌므로 저장본 우선.
    - 그 밖(index.html·manifest·아이콘)은 네트워크 우선 — 새 배포가 다음 실행에 바로 반영되게. */
-const CACHE = 'sudoku-1.0.1-7lu84l';
+const CACHE = 'sudoku-1.0.1-nuc0fk';
 const PRECACHE = [
   "./",
-  "./assets/index-aerGkMNj.js",
-  "./assets/index-s5hgjyzz.css",
-  "./assets/web-CEgujyit.js",
-  "./assets/web-CT3R90s1.js",
-  "./assets/web-Cq2j1Bmr.js",
+  "./assets/index-CBJelr0i.css",
+  "./assets/index-C_nT6Ra-.js",
+  "./assets/web-B4layUNI.js",
+  "./assets/web-ChM5c4Uw.js",
+  "./assets/web-D7er8UsH.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512-maskable.png",
