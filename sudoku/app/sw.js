@@ -4,14 +4,14 @@
      설치가 끝까지 성공한 캐시만 서비스하고, 활성 워커는 그 캐시를 다시 쓰지 않는다(새 HTML만 덮어써 옛 assets와 어긋나는 일 방지).
    - 새 배포는 새 워커가 새 캐시를 전부 받은 뒤에야 교체된다. 받다가 실패하면 옛 캐시가 그대로 남는다.
    - 저장본에 없는 요청만 네트워크로 보낸다(저장하지 않음). */
-const CACHE = 'sudoku-1.0.3-fd574c772f08';
+const CACHE = 'sudoku-1.0.4-c198209cc0d7';
 const PRECACHE = [
   "./",
   "./assets/index-CShQ_8G9.css",
-  "./assets/index-eCLZldaJ.js",
-  "./assets/web-CRYHq2k5.js",
-  "./assets/web-DfVQmLub.js",
-  "./assets/web-f1tiy0Ps.js",
+  "./assets/index-CdHb6QrN.js",
+  "./assets/web-4kxgzGb1.js",
+  "./assets/web-D3W9n6yQ.js",
+  "./assets/web-wMyv4Xcj.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512-maskable.png",
