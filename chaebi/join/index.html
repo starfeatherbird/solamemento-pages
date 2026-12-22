@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>채비 — 여행 초대</title>
+<style>
+  body { font-family: -apple-system, "Malgun Gothic", sans-serif; background: #F5F6F4; color: #1A201D; max-width: 480px; margin: 0 auto; padding: 40px 20px 64px; line-height: 1.6; text-align: center; }
+  h1 { color: #1E6B5C; font-size: 1.5rem; margin: 0 0 8px; }
+  p { margin: 8px 0; }
+  .sub { color: #5B635E; font-size: 0.95rem; }
+  .code { font-size: 2rem; font-weight: 800; letter-spacing: 4px; color: #1E6B5C; background: #DCEDE8; border-radius: 16px; padding: 18px 12px; margin: 24px 0 8px; user-select: all; }
+  .btn { display: block; width: 100%; box-sizing: border-box; padding: 15px; margin: 12px 0; border-radius: 14px; border: 0; font-size: 1.05rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .primary { background: #1E6B5C; color: #fff; }
+  .plain { background: #E6EAE7; color: #1A201D; }
+  .steps { text-align: left; background: #fff; border-radius: 14px; padding: 14px 18px 14px 34px; margin: 28px 0 0; color: #3C4440; font-size: 0.95rem; }
+  .steps li { margin: 4px 0; }
+  #bad { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121614; color: #E7ECE9; }
+    h1, .code { color: #6FC3AE; }
+    .code { background: #1F3A33; }
+    .sub { color: #A3ADA8; }
+    .primary { background: #6FC3AE; color: #0B1F1A; }
+    .plain { background: #262B28; color: #E7ECE9; }
+    .steps { background: #1B201D; color: #C9D1CD; }
+  }
+</style>
+</head>
+<body>
+<div id="ok">
+  <h1 data-ko="채비 여행에 초대받았어요" data-en="You're invited to a trip on Chaebi">채비 여행에 초대받았어요</h1>
+  <p class="sub" data-ko="친구와 여행 일정을 함께 보고 고칠 수 있어요." data-en="View and edit the trip plan together with your friend.">친구와 여행 일정을 함께 보고 고칠 수 있어요.</p>
+  <div class="code" id="code" aria-label="초대 코드"></div>
+  <p class="sub" data-ko="초대 코드 (7일 동안 쓸 수 있어요)" data-en="Invite code (valid for 7 days)">초대 코드 (7일 동안 쓸 수 있어요)</p>
+  <a class="btn primary" id="openApp" href="#" data-ko="채비 앱에서 열기" data-en="Open in the Chaebi app">채비 앱에서 열기</a>
+  <a class="btn plain" id="openWeb" href="#" data-ko="앱 없이 웹에서 열기" data-en="Open on the web without the app">앱 없이 웹에서 열기</a>
+  <a class="btn plain" id="store" href="https://play.google.com/store/apps/details?id=com.solamemento.chaebi" data-ko="Google Play에서 채비 받기" data-en="Get Chaebi on Google Play">Google Play에서 채비 받기</a>
+  <ol class="steps">
+    <li data-ko="버튼이 안 열리면 채비를 열고 여행 목록 아래의 '초대 코드로 참여'를 누르세요." data-en="If the button doesn't open the app, open Chaebi and tap 'Join with an invite code' under your trip list.">버튼이 안 열리면 채비를 열고 여행 목록 아래의 '초대 코드로 참여'를 누르세요.</li>
+    <li data-ko="위 코드를 입력하면 여행이 내 목록에 생겨요." data-en="Enter the code above and the trip appears in your list.">위 코드를 입력하면 여행이 내 목록에 생겨요.</li>
+    <li data-ko="참여하려면 Google 로그인이 필요해요." data-en="You need to sign in with Google to join.">참여하려면 Google 로그인이 필요해요.</li>
+  </ol>
+</div>
+<div id="bad">
+  <h1 data-ko="초대 코드를 찾을 수 없어요" data-en="Invite code not found">초대 코드를 찾을 수 없어요</h1>
+  <p class="sub" data-ko="받은 링크를 다시 눌러 보거나, 친구에게 초대 코드를 다시 받아 주세요." data-en="Try the link again, or ask your friend for a new invite code.">받은 링크를 다시 눌러 보거나, 친구에게 초대 코드를 다시 받아 주세요.</p>
+</div>
+<script>
+  // 코드는 영문·숫자 8자만 받는다. 화면에는 textContent 로만 넣는다
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  var en = !/^ko\b/i.test(navigator.language || 'ko');
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Chaebi — Trip invite';
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+  }
+  if (code.length !== 8) {
+    document.getElementById('ok').style.display = 'none';
+    document.getElementById('bad').style.display = 'block';
+  } else {
+    document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    var store = 'https://play.google.com/store/apps/details?id=com.solamemento.chaebi';
+    var android = /Android/i.test(navigator.userAgent);
+    // 안드로이드: 앱이 있으면 앱이 열리고, 없으면 Play 로 간다. 그 밖의 기기는 웹 버전으로
+    document.getElementById('openApp').href = android
+      ? 'intent://join?c=' + code + '#Intent;scheme=chaebi;package=com.solamemento.chaebi;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+      : '../app/?join=' + code;
+    document.getElementById('openWeb').href = '../app/?join=' + code;
+    if (!android) document.getElementById('openApp').style.display = 'none';
+  }
+</script>
+</body>
+</html>
